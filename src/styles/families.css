@@ -3,4 +3,10 @@
 	--family-not-enough-meaning: #9333ea;
 	--family-need-to-act-fast: #c2410c;
 	--family-what-to-remember: #047857;
+
+	/* Darker shades, used for trading card gradients and titles. */
+	--family-too-much-information-deep: #1e3a8a;
+	--family-not-enough-meaning-deep: #581c87;
+	--family-need-to-act-fast-deep: #7c2d12;
+	--family-what-to-remember-deep: #064e3b;
 }
