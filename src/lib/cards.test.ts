@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
 	type CollectionBias,
+	findBiasScore,
 	getCardRarity,
 	getCardState,
 	isPerfectScore,
@@ -58,11 +59,50 @@ describe("getCardState", () => {
 	});
 });
 
+describe("findBiasScore", () => {
+	it("returns undefined when no score matches", () => {
+		expect(
+			findBiasScore(["anchoring", "ancrage"], [makeScore({ bias_slug: "other" })]),
+		).toBeUndefined();
+	});
+
+	it("finds a score stored under any localized slug", () => {
+		const score = makeScore({ bias_slug: "ancrage" });
+
+		expect(findBiasScore(["anchoring", "ancrage"], [score])).toBe(score);
+	});
+
+	it("prefers a perfect score over a higher non-perfect one", () => {
+		const perfect = makeScore({
+			bias_slug: "anchoring",
+			quiz_correct: 3,
+			quiz_total: 3,
+			total_score: 4,
+		});
+		const other = makeScore({
+			bias_slug: "ancrage",
+			situation_score: 0,
+			quiz_correct: 3,
+			quiz_total: 3,
+			total_score: 3,
+		});
+
+		expect(findBiasScore(["anchoring", "ancrage"], [other, perfect])).toBe(perfect);
+	});
+
+	it("keeps the highest total score when none is perfect", () => {
+		const low = makeScore({ bias_slug: "anchoring", quiz_correct: 1, total_score: 2 });
+		const high = makeScore({ bias_slug: "ancrage", quiz_correct: 2, total_score: 3 });
+
+		expect(findBiasScore(["anchoring", "ancrage"], [low, high])).toBe(high);
+	});
+});
+
 describe("summarizeCollection", () => {
 	const biases: CollectionBias[] = [
-		{ slug: "anchoring", family: "too-much-information" },
-		{ slug: "availability", family: "too-much-information" },
-		{ slug: "loss-aversion", family: "need-to-act-fast" },
+		{ slugs: ["anchoring", "ancrage"], family: "too-much-information" },
+		{ slugs: ["availability", "disponibilite"], family: "too-much-information" },
+		{ slugs: ["loss-aversion", "aversion-perte"], family: "need-to-act-fast" },
 	];
 
 	it("counts owned, holo and progress per family", () => {
@@ -82,6 +122,18 @@ describe("summarizeCollection", () => {
 				"what-to-remember": { owned: 0, total: 0 },
 			},
 		});
+	});
+
+	it("counts a bias once when it was played in both languages", () => {
+		const scores = [
+			makeScore({ bias_slug: "anchoring", quiz_correct: 1 }),
+			makeScore({ bias_slug: "ancrage" }),
+		];
+
+		const summary = summarizeCollection(biases, scores);
+
+		expect(summary.owned).toBe(1);
+		expect(summary.holo).toBe(1);
 	});
 
 	it("ignores scores of biases that are not published", () => {

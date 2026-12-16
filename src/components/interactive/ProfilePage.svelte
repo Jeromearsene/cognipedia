@@ -3,6 +3,7 @@ import type { ProfilePageLabels } from "@/lib/labels";
 import { userScoresResponseSchema } from "@/lib/schemas";
 import type { ScoreEntry } from "@/lib/types";
 import { userStore } from "@/lib/userStore.svelte";
+import CardCollection, { type CollectionCard } from "./CardCollection.svelte";
 import PseudoEditor from "./PseudoEditor.svelte";
 import RecoveryCodeSection from "./RecoveryCodeSection.svelte";
 import RecoveryForm from "./RecoveryForm.svelte";
@@ -10,10 +11,11 @@ import ScoresList from "./ScoresList.svelte";
 
 interface Props {
 	totalBiasCount: number;
+	cards: CollectionCard[];
 	labels: ProfilePageLabels;
 }
 
-let { totalBiasCount, labels }: Props = $props();
+let { totalBiasCount, cards, labels }: Props = $props();
 
 let scores = $state<ScoreEntry[]>([]);
 let totalScore = $state(0);
@@ -86,6 +88,8 @@ const progressPercent = $derived(
 			</p>
 			<p class="mt-1 text-sm font-medium">{labels.totalScore} : {totalScore}</p>
 		</div>
+
+		<CardCollection {cards} {scores} labels={labels.cards} />
 
 		<ScoresList
 			{scores}

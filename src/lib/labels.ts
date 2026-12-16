@@ -1,5 +1,6 @@
 import type { Locale } from "@/i18n/i18n";
 import { t } from "@/i18n/i18n";
+import type { Family } from "./constants";
 
 // --- Label type definitions ---
 
@@ -55,6 +56,23 @@ export interface BiasInteractiveLabels {
 	recovery: RecoveryModalLabels;
 }
 
+/** Labels for the card collection on the profile page. */
+export interface CardCollectionLabels {
+	title: string;
+	/** Contains `{owned}` and `{total}` placeholders. */
+	summary: string;
+	/** Contains a `{count}` placeholder. */
+	holoCount: string;
+	filtersLabel: string;
+	filters: { all: string; owned: string; locked: string; holo: string };
+	rarity: { common: string; rare: string; legendary: string };
+	state: { locked: string; owned: string; holo: string };
+	lockedHint: string;
+	empty: string;
+	/** Translated family labels, keyed by family. */
+	families: Record<Family, string>;
+}
+
 /** Labels for the ProfilePage component. */
 export interface ProfilePageLabels {
 	notRegistered: string;
@@ -71,6 +89,7 @@ export interface ProfilePageLabels {
 	scoreColumn: string;
 	noScores: string;
 	recoveryForm: RecoveryFormLabels;
+	cards: CardCollectionLabels;
 }
 
 // --- Label helpers ---
@@ -97,6 +116,38 @@ export const getBiasInteractiveLabels = (locale: Locale): BiasInteractiveLabels 
 		dismiss: t(locale, "recovery.modal.dismiss"),
 		copied: t(locale, "recovery.modal.copied"),
 		copy: t(locale, "user.recovery.copy"),
+	},
+});
+
+/** Builds all labels needed by the card collection. */
+export const getCardCollectionLabels = (locale: Locale): CardCollectionLabels => ({
+	title: t(locale, "cards.title"),
+	summary: t(locale, "cards.summary"),
+	holoCount: t(locale, "cards.holo-count"),
+	filtersLabel: t(locale, "cards.filters-label"),
+	filters: {
+		all: t(locale, "cards.filter.all"),
+		owned: t(locale, "cards.filter.owned"),
+		locked: t(locale, "cards.filter.locked"),
+		holo: t(locale, "cards.filter.holo"),
+	},
+	rarity: {
+		common: t(locale, "cards.rarity.common"),
+		rare: t(locale, "cards.rarity.rare"),
+		legendary: t(locale, "cards.rarity.legendary"),
+	},
+	state: {
+		locked: t(locale, "cards.state.locked"),
+		owned: t(locale, "cards.state.owned"),
+		holo: t(locale, "cards.state.holo"),
+	},
+	lockedHint: t(locale, "cards.locked-hint"),
+	empty: t(locale, "cards.empty"),
+	families: {
+		"too-much-information": t(locale, "bias.family.too-much-information"),
+		"not-enough-meaning": t(locale, "bias.family.not-enough-meaning"),
+		"need-to-act-fast": t(locale, "bias.family.need-to-act-fast"),
+		"what-to-remember": t(locale, "bias.family.what-to-remember"),
 	},
 });
 
@@ -128,4 +179,5 @@ export const getProfileLabels = (locale: Locale): ProfilePageLabels => ({
 		errorNotFound: t(locale, "recovery.form.error.not-found"),
 		success: t(locale, "recovery.form.success"),
 	},
+	cards: getCardCollectionLabels(locale),
 });

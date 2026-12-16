@@ -18,8 +18,8 @@ interface Props {
 	blurb?: string;
 	/** Text shown instead of the blurb when the card is locked. */
 	lockedHint: string;
-	/** Card number label, already formatted (e.g. "No. 01"). */
-	numberLabel: string;
+	/** Card number label, already formatted (e.g. "No. 01"). Omitted until biases have a stable number. */
+	numberLabel?: string;
 	/** SVG path data (64x64 grid) drawn in the illustration area. */
 	glyphPath?: string;
 }
@@ -39,7 +39,7 @@ const {
 	originalName,
 	blurb = "",
 	lockedHint,
-	numberLabel,
+	numberLabel = "",
 	glyphPath = DEFAULT_GLYPH_PATH,
 }: Props = $props();
 
@@ -66,7 +66,9 @@ const ownedTilt = (node: HTMLElement, enabled: boolean) => {
   <article class="card" aria-label={title}>
     <div class="paper">
       <div class="head">
-        <span class="number">{numberLabel}</span>
+        {#if numberLabel}
+          <span class="number">{numberLabel}</span>
+        {/if}
         <span class="rarity">
           <span class="rarity-label">{rarityLabel}</span>
           <span class="pips" aria-hidden="true">
@@ -232,6 +234,7 @@ const ownedTilt = (node: HTMLElement, enabled: boolean) => {
 	}
 
 	.rarity {
+		margin-left: auto;
 		display: flex;
 		align-items: center;
 		gap: 0.45em;

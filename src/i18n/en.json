@@ -97,5 +97,21 @@
 	"slug.profile": "profile",
 	"footer.recover": "Recover my account",
 	"footer.existing-account": "Already have an account?",
-	"profile.recovery-hint": "This code lets you access your account on another device or browser. Go to Cognipedia on your new device and click \"Already have an account?\" at the bottom of the page."
+	"profile.recovery-hint": "This code lets you access your account on another device or browser. Go to Cognipedia on your new device and click \"Already have an account?\" at the bottom of the page.",
+	"cards.title": "My card collection",
+	"cards.summary": "{owned}/{total} cards",
+	"cards.holo-count": "{count} holo",
+	"cards.filters-label": "Filter cards",
+	"cards.filter.all": "All",
+	"cards.filter.owned": "Owned",
+	"cards.filter.locked": "To unlock",
+	"cards.filter.holo": "Holo",
+	"cards.rarity.common": "Common",
+	"cards.rarity.rare": "Rare",
+	"cards.rarity.legendary": "Legendary",
+	"cards.state.locked": "Locked",
+	"cards.state.owned": "Owned",
+	"cards.state.holo": "Holo",
+	"cards.locked-hint": "Complete its quiz to unlock this card.",
+	"cards.empty": "No cards match this filter."
 }
