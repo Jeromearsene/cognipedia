@@ -8,13 +8,13 @@ CREATE TABLE IF NOT EXISTS users (
 CREATE TABLE IF NOT EXISTS scores (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   user_uuid TEXT NOT NULL REFERENCES users(uuid),
-  bias_slug TEXT NOT NULL,
+  bias_id TEXT NOT NULL,
   situation_score INTEGER NOT NULL DEFAULT 0,
   quiz_correct INTEGER NOT NULL DEFAULT 0,
   quiz_total INTEGER NOT NULL DEFAULT 0,
   total_score INTEGER NOT NULL DEFAULT 0,
   completed_at TEXT NOT NULL DEFAULT (datetime('now')),
-  UNIQUE(user_uuid, bias_slug)
+  UNIQUE(user_uuid, bias_id)
 );
 
 CREATE INDEX IF NOT EXISTS idx_scores_total ON scores(total_score DESC);

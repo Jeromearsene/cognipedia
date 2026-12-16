@@ -1,6 +1,7 @@
 import type { CollectionCard } from "@/components/interactive/CardCollection.svelte";
 import type { Locale } from "@/i18n/i18n";
 import { t } from "@/i18n/i18n";
+import { getBiasId } from "./bias-id";
 import { extractBlurb } from "./blurb";
 import { FAMILIES } from "./constants";
 import type { BiasFrontmatter } from "./schemas";
@@ -13,25 +14,17 @@ export interface BiasEntry {
 	data: Pick<BiasFrontmatter, "slug" | "title" | "originalName" | "family" | "difficulty">;
 }
 
-/** Entry ids look like "anchoring/fr": the folder groups the same bias across locales. */
-const folderOf = (id: string): string => id.split("/")[0];
-
 /**
  * Builds the serializable card data of the collection for a locale.
- * `allBiases` holds every locale, so scores stored under another language's slug still match.
+ * Each card carries the language-independent bias id, so it matches the user's scores
+ * whichever language the quiz was played in.
  * Cards are grouped by family, keeping the content order inside each family.
  */
-export const buildCollectionCards = (
-	locale: Locale,
-	allBiases: BiasEntry[],
-	localizedBiases: BiasEntry[],
-): CollectionCard[] =>
-	[...localizedBiases]
+export const buildCollectionCards = (locale: Locale, biases: BiasEntry[]): CollectionCard[] =>
+	[...biases]
 		.sort((a, b) => FAMILIES.indexOf(a.data.family) - FAMILIES.indexOf(b.data.family))
 		.map((entry) => ({
-			slugs: allBiases
-				.filter((bias) => folderOf(bias.id) === folderOf(entry.id))
-				.map((bias) => bias.data.slug),
+			id: getBiasId(entry.id),
 			href: `/${locale}/${t(locale, "slug.bias")}/${entry.data.slug}`,
 			family: entry.data.family,
 			difficulty: entry.data.difficulty,

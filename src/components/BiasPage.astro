@@ -10,6 +10,7 @@ import BiasSourcesSection from "@/components/BiasSourcesSection.astro";
 import BiasInteractive from "@/components/interactive/BiasInteractive.svelte";
 import type { Locale } from "@/i18n/i18n";
 import { t } from "@/i18n/i18n";
+import { getBiasId } from "@/lib/bias-id";
 import { DIFFICULTY_COLORS } from "@/lib/constants";
 import { getBiasInteractiveLabels } from "@/lib/labels";
 
@@ -61,7 +62,7 @@ const showOriginalName = data.originalName !== data.title;
 
   <!-- Interactive section: situation + quiz orchestrator -->
   <BiasInteractive
-    biasSlug={data.slug}
+    biasId={getBiasId(entry.id)}
     profileUrl={`/${locale}/${t(locale, "slug.profile")}`}
     situation={data.situation}
     quiz={data.quiz}

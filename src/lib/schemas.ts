@@ -69,7 +69,7 @@ export type BiasFrontmatter = z.infer<typeof biasSchema>;
 // Fields use snake_case to match D1 column names (returned as-is by the database).
 
 export const scoreEntrySchema = z.object({
-	bias_slug: z.string(),
+	bias_id: z.string(),
 	total_score: z.number(),
 	situation_score: z.number(),
 	quiz_correct: z.number(),
@@ -95,7 +95,7 @@ export const registerBodySchema = z.object({
 
 export const scoreBodySchema = z.object({
 	userUuid: z.uuid(),
-	biasSlug: z.string().min(1),
+	biasId: z.string().min(1),
 	situationScore: z.number(),
 	quizCorrect: z.number().int().min(0),
 	quizTotal: z.number().int().min(1),

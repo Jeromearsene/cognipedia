@@ -7,14 +7,15 @@ import RecoveryCodeModal from "./RecoveryCodeModal.svelte";
 import Situation from "./Situation.svelte";
 
 interface Props {
-	biasSlug: string;
+	/** Language-independent bias id (see `getBiasId`). */
+	biasId: string;
 	profileUrl: string;
 	situation?: SituationData;
 	quiz?: QuizData;
 	labels: BiasInteractiveLabels;
 }
 
-let { biasSlug, profileUrl, situation, quiz, labels }: Props = $props();
+let { biasId, profileUrl, situation, quiz, labels }: Props = $props();
 
 let situationScore: number | null = $state(null);
 let submitState = $state<"idle" | "submitting" | "submitted" | "error">("idle");
@@ -37,7 +38,7 @@ const handleQuizComplete = async (correct: number, total: number) => {
 			headers: { "Content-Type": "application/json" },
 			body: JSON.stringify({
 				userUuid: userStore.uuid,
-				biasSlug,
+				biasId,
 				situationScore: situationScore ?? 0,
 				quizCorrect: correct,
 				quizTotal: total,

@@ -32,12 +32,20 @@ describe("buildCollectionCards", () => {
 		}),
 	];
 
-	it("builds one card per localized bias with the slugs of every language", () => {
-		const cards = buildCollectionCards("fr", all, [all[0], all[2]]);
+	it("builds one card per bias, identified by its language-independent id", () => {
+		const cards = buildCollectionCards("fr", [all[0], all[2]]);
 
 		expect(cards).toHaveLength(2);
-		expect(cards[0].slugs).toEqual(["ancrage", "anchoring"]);
-		expect(cards[1].slugs).toEqual(["aversion-perte", "loss-aversion"]);
+		expect(cards[0].id).toBe("anchoring");
+		expect(cards[1].id).toBe("loss-aversion");
+	});
+
+	it("gives the same id to a bias in every language", () => {
+		const [fr] = buildCollectionCards("fr", [all[0]]);
+		const [en] = buildCollectionCards("en", [all[1]]);
+
+		expect(fr.id).toBe(en.id);
+		expect(fr.href).not.toBe(en.href);
 	});
 
 	it("groups cards by family, keeping the content order inside a family", () => {
@@ -48,18 +56,18 @@ describe("buildCollectionCards", () => {
 			entry("d/fr", "d", { family: "too-much-information" }),
 		];
 
-		const slugs = buildCollectionCards("fr", entries, entries).map((card) => card.slugs[0]);
+		const ids = buildCollectionCards("fr", entries).map((card) => card.id);
 
-		expect(slugs).toEqual(["b", "d", "a", "c"]);
+		expect(ids).toEqual(["b", "d", "a", "c"]);
 	});
 
 	it("localizes the bias page url", () => {
-		expect(buildCollectionCards("fr", all, [all[0]])[0].href).toBe("/fr/biais/ancrage");
-		expect(buildCollectionCards("en", all, [all[1]])[0].href).toBe("/en/bias/anchoring");
+		expect(buildCollectionCards("fr", [all[0]])[0].href).toBe("/fr/biais/ancrage");
+		expect(buildCollectionCards("en", [all[1]])[0].href).toBe("/en/bias/anchoring");
 	});
 
 	it("copies the card data and extracts the blurb", () => {
-		const [card] = buildCollectionCards("fr", all, [all[2]]);
+		const [card] = buildCollectionCards("fr", [all[2]]);
 
 		expect(card).toMatchObject({
 			family: "need-to-act-fast",

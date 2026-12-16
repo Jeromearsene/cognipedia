@@ -20,7 +20,7 @@ export const GET: APIRoute = async (context) => {
 
 		const { results: scores } = await db
 			.prepare(
-				`SELECT bias_slug, situation_score, quiz_correct, quiz_total, total_score, completed_at
+				`SELECT bias_id, situation_score, quiz_correct, quiz_total, total_score, completed_at
 				FROM scores
 				WHERE user_uuid = ?
 				ORDER BY completed_at DESC`,

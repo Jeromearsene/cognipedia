@@ -3,6 +3,8 @@ import type { ScoreEntry } from "@/lib/types";
 
 interface Props {
 	scores: ScoreEntry[];
+	/** Localized bias titles by bias id. */
+	titles: Record<string, string>;
 	labels: {
 		title: string;
 		scoreColumn: string;
@@ -10,7 +12,7 @@ interface Props {
 	};
 }
 
-let { scores, labels }: Props = $props();
+let { scores, titles, labels }: Props = $props();
 </script>
 
 <div>
@@ -28,7 +30,7 @@ let { scores, labels }: Props = $props();
 			<tbody>
 				{#each scores as score}
 					<tr class="border-b border-border/50">
-						<td class="px-4 py-2 font-medium">{score.bias_slug}</td>
+						<td class="px-4 py-2 font-medium">{titles[score.bias_id] ?? score.bias_id}</td>
 						<td class="px-4 py-2 text-right font-semibold text-accent">
 							{score.total_score} / {1 + score.quiz_total}
 						</td>

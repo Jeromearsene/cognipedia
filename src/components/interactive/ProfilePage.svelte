@@ -17,6 +17,9 @@ interface Props {
 
 let { totalBiasCount, cards, labels }: Props = $props();
 
+/** Localized bias titles by bias id, to name the scores in the current language. */
+const titles = $derived(Object.fromEntries(cards.map((card) => [card.id, card.title])));
+
 let scores = $state<ScoreEntry[]>([]);
 let totalScore = $state(0);
 let loading = $state(true);
@@ -93,6 +96,7 @@ const progressPercent = $derived(
 
 		<ScoresList
 			{scores}
+			{titles}
 			labels={{
 				title: labels.completedBiases,
 				scoreColumn: labels.scoreColumn,

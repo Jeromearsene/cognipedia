@@ -32,8 +32,8 @@ export const getCardState = (score: ScoreEntry | undefined): CardState => {
 };
 
 export interface CollectionBias {
-	/** Localized slugs of the bias: scores are stored under the slug of the language the quiz was played in. */
-	slugs: string[];
+	/** Language-independent bias id: the same card is collected whichever language the quiz was played in. */
+	id: string;
 	family: Family;
 }
 
@@ -49,19 +49,9 @@ export interface CollectionSummary {
 	byFamily: Record<Family, FamilyProgress>;
 }
 
-/**
- * Finds the score of a bias among a user's scores, whichever language the quiz was played in.
- * A perfect score wins, then the highest total score.
- */
-export const findBiasScore = (slugs: string[], scores: ScoreEntry[]): ScoreEntry | undefined => {
-	const rank = (score: ScoreEntry) => (isPerfectScore(score) ? 1000 : 0) + score.total_score;
-	let best: ScoreEntry | undefined;
-	for (const score of scores) {
-		if (!slugs.includes(score.bias_slug)) continue;
-		if (!best || rank(score) > rank(best)) best = score;
-	}
-	return best;
-};
+/** Finds the score of a bias by its language-independent id: there is at most one per user and bias. */
+export const findBiasScore = (biasId: string, scores: ScoreEntry[]): ScoreEntry | undefined =>
+	scores.find((score) => score.bias_id === biasId);
 
 /** Summarizes a user's collection over the published biases. Scores of unknown biases are ignored. */
 export const summarizeCollection = (
@@ -77,7 +67,7 @@ export const summarizeCollection = (
 
 	for (const bias of biases) {
 		byFamily[bias.family].total += 1;
-		const state = getCardState(findBiasScore(bias.slugs, scores));
+		const state = getCardState(findBiasScore(bias.id, scores));
 		if (state === "locked") continue;
 		owned += 1;
 		byFamily[bias.family].owned += 1;

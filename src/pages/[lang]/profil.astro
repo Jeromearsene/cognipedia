@@ -8,8 +8,8 @@ import { getProfileLabels } from "@/lib/labels";
 
 const { locale } = Astro.locals;
 
-const { all: allBiases, localized: biases } = await getBiasesForLocale(locale);
-const cards = buildCollectionCards(locale, allBiases, biases);
+const { localized: biases } = await getBiasesForLocale(locale);
+const cards = buildCollectionCards(locale, biases);
 const title = `${t(locale, "profile.title")} — ${t(locale, "site.title")}`;
 
 Astro.locals.altLangHrefs = { en: "/en/profile" };

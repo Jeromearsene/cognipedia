@@ -10,7 +10,7 @@ import {
 import type { ScoreEntry } from "./types";
 
 const makeScore = (overrides: Partial<ScoreEntry> = {}): ScoreEntry => ({
-	bias_slug: "anchoring",
+	bias_id: "anchoring",
 	total_score: 4,
 	situation_score: 1,
 	quiz_correct: 3,
@@ -61,54 +61,27 @@ describe("getCardState", () => {
 
 describe("findBiasScore", () => {
 	it("returns undefined when no score matches", () => {
-		expect(
-			findBiasScore(["anchoring", "ancrage"], [makeScore({ bias_slug: "other" })]),
-		).toBeUndefined();
+		expect(findBiasScore("anchoring", [makeScore({ bias_id: "other" })])).toBeUndefined();
 	});
 
-	it("finds a score stored under any localized slug", () => {
-		const score = makeScore({ bias_slug: "ancrage" });
+	it("finds the score by bias id", () => {
+		const score = makeScore({ bias_id: "loss-aversion" });
 
-		expect(findBiasScore(["anchoring", "ancrage"], [score])).toBe(score);
-	});
-
-	it("prefers a perfect score over a higher non-perfect one", () => {
-		const perfect = makeScore({
-			bias_slug: "anchoring",
-			quiz_correct: 3,
-			quiz_total: 3,
-			total_score: 4,
-		});
-		const other = makeScore({
-			bias_slug: "ancrage",
-			situation_score: 0,
-			quiz_correct: 3,
-			quiz_total: 3,
-			total_score: 3,
-		});
-
-		expect(findBiasScore(["anchoring", "ancrage"], [other, perfect])).toBe(perfect);
-	});
-
-	it("keeps the highest total score when none is perfect", () => {
-		const low = makeScore({ bias_slug: "anchoring", quiz_correct: 1, total_score: 2 });
-		const high = makeScore({ bias_slug: "ancrage", quiz_correct: 2, total_score: 3 });
-
-		expect(findBiasScore(["anchoring", "ancrage"], [low, high])).toBe(high);
+		expect(findBiasScore("loss-aversion", [makeScore(), score])).toBe(score);
 	});
 });
 
 describe("summarizeCollection", () => {
 	const biases: CollectionBias[] = [
-		{ slugs: ["anchoring", "ancrage"], family: "too-much-information" },
-		{ slugs: ["availability", "disponibilite"], family: "too-much-information" },
-		{ slugs: ["loss-aversion", "aversion-perte"], family: "need-to-act-fast" },
+		{ id: "anchoring", family: "too-much-information" },
+		{ id: "availability", family: "too-much-information" },
+		{ id: "loss-aversion", family: "need-to-act-fast" },
 	];
 
 	it("counts owned, holo and progress per family", () => {
 		const scores = [
-			makeScore({ bias_slug: "anchoring" }),
-			makeScore({ bias_slug: "loss-aversion", quiz_correct: 1 }),
+			makeScore({ bias_id: "anchoring" }),
+			makeScore({ bias_id: "loss-aversion", quiz_correct: 1 }),
 		];
 
 		expect(summarizeCollection(biases, scores)).toEqual({
@@ -124,20 +97,8 @@ describe("summarizeCollection", () => {
 		});
 	});
 
-	it("counts a bias once when it was played in both languages", () => {
-		const scores = [
-			makeScore({ bias_slug: "anchoring", quiz_correct: 1 }),
-			makeScore({ bias_slug: "ancrage" }),
-		];
-
-		const summary = summarizeCollection(biases, scores);
-
-		expect(summary.owned).toBe(1);
-		expect(summary.holo).toBe(1);
-	});
-
 	it("ignores scores of biases that are not published", () => {
-		const summary = summarizeCollection(biases, [makeScore({ bias_slug: "removed-bias" })]);
+		const summary = summarizeCollection(biases, [makeScore({ bias_id: "removed-bias" })]);
 
 		expect(summary.owned).toBe(0);
 		expect(summary.holo).toBe(0);

@@ -13,8 +13,8 @@ import type { ScoreEntry } from "@/lib/types";
 
 /** Serializable data of one bias card, built server-side from the content collection. */
 export interface CollectionCard {
-	/** Localized slugs of the bias, to match scores whichever language the quiz was played in. */
-	slugs: string[];
+	/** Language-independent bias id, to match scores whichever language the quiz was played in. */
+	id: string;
 	href: string;
 	family: Family;
 	difficulty: Difficulty;
@@ -37,12 +37,12 @@ const FILTERS: Filter[] = ["all", "owned", "locked", "holo"];
 let filter = $state<Filter>("all");
 
 const entries = $derived(
-	cards.map((card) => ({ card, state: getCardState(findBiasScore(card.slugs, scores)) })),
+	cards.map((card) => ({ card, state: getCardState(findBiasScore(card.id, scores)) })),
 );
 
 const summary = $derived(
 	summarizeCollection(
-		cards.map((card) => ({ slugs: card.slugs, family: card.family })),
+		cards.map((card) => ({ id: card.id, family: card.family })),
 		scores,
 	),
 );
