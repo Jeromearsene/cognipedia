@@ -3,6 +3,7 @@ import ProfilePage from "@/components/interactive/ProfilePage.svelte";
 import { buildAltLangHrefs } from "@/i18n/i18n";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { buildBiasMap, getBiasesForLocale } from "@/lib/biases";
+import { buildCollectionCards } from "@/lib/collection";
 import { getProfileLabels } from "@/lib/labels";
 import { m } from "@/paraglide/messages";
 
@@ -20,6 +21,7 @@ Astro.locals.altLangHrefs = buildAltLangHrefs(locale, "profile");
 	<ProfilePage
 		totalBiasCount={biases.length}
 		{biasMap}
+		cards={buildCollectionCards(locale, biases)}
 		labels={getProfileLabels(locale)}
 		{locale}
 		client:load

@@ -142,5 +142,21 @@
 	"quiz_progress": "Question {current} of {total}",
 	"quiz_result_perfect": "Perfect score, well done!",
 	"quiz_result_good": "Nicely done, you have the essentials down.",
-	"quiz_result_retry": "No worries: reread the page, then give it another go."
+	"quiz_result_retry": "No worries: reread the page, then give it another go.",
+	"cards_title": "My card collection",
+	"cards_summary": "{owned}/{total} cards",
+	"cards_holo_count": "{count} holo",
+	"cards_filters_label": "Filter cards",
+	"cards_filter_all": "All",
+	"cards_filter_owned": "Owned",
+	"cards_filter_locked": "To unlock",
+	"cards_filter_holo": "Holo",
+	"cards_rarity_common": "Common",
+	"cards_rarity_rare": "Rare",
+	"cards_rarity_legendary": "Legendary",
+	"cards_state_locked": "Locked",
+	"cards_state_owned": "Owned",
+	"cards_state_holo": "Holo",
+	"cards_locked_hint": "Complete its quiz to unlock this card.",
+	"cards_empty": "No cards match this filter."
 }
