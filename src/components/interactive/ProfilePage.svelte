@@ -5,6 +5,7 @@ import { userScoresResponseSchema } from "@/lib/schemas";
 import type { ScoreEntry } from "@/lib/types";
 import { userStore } from "@/lib/userStore.svelte";
 import { profile_progression_biases } from "@/paraglide/messages";
+import CardCollection, { type CollectionCard } from "./CardCollection.svelte";
 import PseudoEditor from "./PseudoEditor.svelte";
 import RecoveryCodeSection from "./RecoveryCodeSection.svelte";
 import RecoveryForm from "./RecoveryForm.svelte";
@@ -14,12 +15,14 @@ interface Props {
 	totalBiasCount: number;
 	/** Map bias slug → { title, href } for displaying translated titles and links. */
 	biasMap: Record<string, { title: string; href: string }>;
+	/** Card data of every bias, in the page locale. */
+	cards: CollectionCard[];
 	labels: ProfilePageLabels;
 	/** Page locale: islands resolve to the base locale on the client, so message calls must pass it. */
 	locale: Locale;
 }
 
-let { totalBiasCount, biasMap, labels, locale }: Props = $props();
+let { totalBiasCount, biasMap, cards, labels, locale }: Props = $props();
 
 let scores = $state<ScoreEntry[]>([]);
 let totalScore = $state(0);
@@ -92,6 +95,8 @@ const progressPercent = $derived(
 			</p>
 			<p class="mt-1 text-sm font-medium">{labels.totalScore} : {totalScore}</p>
 		</div>
+
+		<CardCollection {cards} {scores} labels={labels.cards} {locale} />
 
 		<ScoresList
 			{scores}

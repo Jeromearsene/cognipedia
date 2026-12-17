@@ -1,5 +1,6 @@
 import type { Locale } from "@/i18n/i18n";
 import { m } from "@/paraglide/messages";
+import type { Family } from "./constants";
 
 // --- Label type definitions ---
 
@@ -86,6 +87,19 @@ export interface BiasInteractiveLabels {
 	recovery: RecoveryModalLabels;
 }
 
+/** Labels for the card collection. The summary and holo count are Paraglide messages called by the component. */
+export interface CardCollectionLabels {
+	title: string;
+	filtersLabel: string;
+	filters: { all: string; owned: string; locked: string; holo: string };
+	rarity: { common: string; rare: string; legendary: string };
+	state: { locked: string; owned: string; holo: string };
+	lockedHint: string;
+	empty: string;
+	/** Translated family labels, keyed by family. */
+	families: Record<Family, string>;
+}
+
 /** Labels for the ProfilePage component. */
 export interface ProfilePageLabels {
 	notRegistered: string;
@@ -102,6 +116,7 @@ export interface ProfilePageLabels {
 	scoreColumn: string;
 	noScores: string;
 	recoveryForm: RecoveryFormLabels;
+	cards: CardCollectionLabels;
 }
 
 // --- Label helpers ---
@@ -146,6 +161,36 @@ export const getBiasInteractiveLabels = (locale: Locale): BiasInteractiveLabels 
 	},
 });
 
+/** Builds all labels needed by the card collection. */
+export const getCardCollectionLabels = (locale: Locale): CardCollectionLabels => ({
+	title: m.cards_title({}, { locale }),
+	filtersLabel: m.cards_filters_label({}, { locale }),
+	filters: {
+		all: m.cards_filter_all({}, { locale }),
+		owned: m.cards_filter_owned({}, { locale }),
+		locked: m.cards_filter_locked({}, { locale }),
+		holo: m.cards_filter_holo({}, { locale }),
+	},
+	rarity: {
+		common: m.cards_rarity_common({}, { locale }),
+		rare: m.cards_rarity_rare({}, { locale }),
+		legendary: m.cards_rarity_legendary({}, { locale }),
+	},
+	state: {
+		locked: m.cards_state_locked({}, { locale }),
+		owned: m.cards_state_owned({}, { locale }),
+		holo: m.cards_state_holo({}, { locale }),
+	},
+	lockedHint: m.cards_locked_hint({}, { locale }),
+	empty: m.cards_empty({}, { locale }),
+	families: {
+		"too-much-information": m.bias_family_too_much_information({}, { locale }),
+		"not-enough-meaning": m.bias_family_not_enough_meaning({}, { locale }),
+		"need-to-act-fast": m.bias_family_need_to_act_fast({}, { locale }),
+		"what-to-remember": m.bias_family_what_to_remember({}, { locale }),
+	},
+});
+
 /** Builds all labels needed by the ProfilePage component. */
 export const getProfileLabels = (locale: Locale): ProfilePageLabels => ({
 	notRegistered: m.profile_not_registered({}, { locale }),
@@ -175,4 +220,5 @@ export const getProfileLabels = (locale: Locale): ProfilePageLabels => ({
 		errorNotFound: m.recovery_form_error_not_found({}, { locale }),
 		success: m.recovery_form_success({}, { locale }),
 	},
+	cards: getCardCollectionLabels(locale),
 });
