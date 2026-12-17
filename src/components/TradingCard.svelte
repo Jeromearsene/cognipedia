@@ -1,6 +1,4 @@
 <script lang="ts">
-import { tilt } from "@levita-js/svelte";
-import "@levita-js/svelte/style.css";
 import type { CardRarity, CardState } from "@/lib/cards";
 import type { Family } from "@/lib/constants";
 
@@ -48,12 +46,6 @@ const RARITY_PIPS: Record<CardRarity, number> = { common: 1, rare: 2, legendary:
 const locked = $derived(state === "locked");
 const holo = $derived(state === "holo");
 const pips = $derived(RARITY_PIPS[rarity]);
-
-/** Applies the tilt effect only to cards the user owns. */
-const ownedTilt = (node: HTMLElement, enabled: boolean) => {
-	if (!enabled) return {};
-	return tilt(node, { scale: 1.03, glare: true, maxGlare: holo ? 0.35 : 0.15 });
-};
 </script>
 
 <div
@@ -61,7 +53,6 @@ const ownedTilt = (node: HTMLElement, enabled: boolean) => {
   data-state={state}
   data-rarity={rarity}
   style="--fam: var(--card-{family}); --fam-deep: var(--card-{family}-deep)"
-  use:ownedTilt={!locked}
 >
   <article class="card" aria-label={title}>
     <div class="paper">
