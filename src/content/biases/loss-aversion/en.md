@@ -3,6 +3,7 @@ slug: "loss-aversion"
 title: "Loss aversion"
 originalName: "Loss aversion"
 family: "need-to-act-fast"
+number: 9
 tags: ["decision", "risk", "emotion"]
 difficulty: "medium"
 sources:

@@ -3,6 +3,7 @@ slug: "effet-desinformation"
 title: "Effet de désinformation"
 originalName: "Misinformation effect"
 family: "what-to-remember"
+number: 13
 tags: ["mémoire", "témoignage", "suggestion"]
 difficulty: "medium"
 sources:

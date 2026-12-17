@@ -3,6 +3,7 @@ slug: "biais-retrospectif"
 title: "Biais rétrospectif"
 originalName: "Hindsight bias"
 family: "what-to-remember"
+number: 12
 tags: ["mémoire", "prédiction", "jugement"]
 difficulty: "easy"
 sources:

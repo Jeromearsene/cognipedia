@@ -3,6 +3,7 @@ slug: "planning-fallacy"
 title: "Planning fallacy"
 originalName: "Planning fallacy"
 family: "need-to-act-fast"
+number: 10
 tags: ["planning", "time", "optimism"]
 difficulty: "easy"
 sources:

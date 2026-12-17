@@ -3,6 +3,7 @@ slug: "confirmation"
 title: "Biais de confirmation"
 originalName: "Confirmation bias"
 family: "not-enough-meaning"
+number: 6
 tags: ["jugement", "croyance", "information"]
 difficulty: "easy"
 sources:

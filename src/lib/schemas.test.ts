@@ -7,6 +7,7 @@ describe("biasSchema", () => {
 		title: "Biais d'ancrage",
 		originalName: "Anchoring bias",
 		family: "too-much-information",
+		number: 1,
 		tags: ["decision", "estimation"],
 		difficulty: "medium",
 		sources: {
@@ -23,6 +24,17 @@ describe("biasSchema", () => {
 	it("rejects missing slug", () => {
 		const { slug, ...rest } = validFrontmatter;
 		const result = biasSchema.safeParse(rest);
+		expect(result.success).toBe(false);
+	});
+
+	it("rejects a missing number", () => {
+		const { number, ...rest } = validFrontmatter;
+		const result = biasSchema.safeParse(rest);
+		expect(result.success).toBe(false);
+	});
+
+	it.each([0, -1, 1.5])("rejects the invalid number %s", (number) => {
+		const result = biasSchema.safeParse({ ...validFrontmatter, number });
 		expect(result.success).toBe(false);
 	});
 

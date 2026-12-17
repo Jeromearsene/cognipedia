@@ -3,6 +3,7 @@ slug: "erreur-du-parieur"
 title: "Erreur du parieur"
 originalName: "Gambler's fallacy"
 family: "not-enough-meaning"
+number: 18
 tags: ["probabilité", "hasard", "décision"]
 difficulty: "medium"
 sources:

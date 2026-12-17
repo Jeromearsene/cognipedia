@@ -3,6 +3,7 @@ slug: "survivorship"
 title: "Survivorship bias"
 originalName: "Survivorship bias"
 family: "too-much-information"
+number: 4
 tags: ["statistics", "success", "selection"]
 difficulty: "easy"
 sources:

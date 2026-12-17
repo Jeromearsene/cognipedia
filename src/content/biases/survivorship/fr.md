@@ -3,6 +3,7 @@ slug: "survivant"
 title: "Biais du survivant"
 originalName: "Survivorship bias"
 family: "too-much-information"
+number: 4
 tags: ["statistique", "succès", "sélection"]
 difficulty: "easy"
 sources:

@@ -3,6 +3,7 @@ slug: "hindsight-bias"
 title: "Hindsight bias"
 originalName: "Hindsight bias"
 family: "what-to-remember"
+number: 12
 tags: ["memory", "prediction", "judgment"]
 difficulty: "easy"
 sources:

@@ -3,6 +3,7 @@ slug: "ancrage"
 title: "Biais d'ancrage"
 originalName: "Anchoring bias"
 family: "too-much-information"
+number: 1
 tags: ["décision", "estimation", "négociation"]
 difficulty: "medium"
 sources:

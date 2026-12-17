@@ -3,6 +3,7 @@ slug: "dunning-kruger"
 title: "Effet Dunning-Kruger"
 originalName: "Dunning-Kruger effect"
 family: "not-enough-meaning"
+number: 7
 tags: ["compétence", "confiance", "auto-évaluation"]
 difficulty: "medium"
 sources:

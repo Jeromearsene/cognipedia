@@ -3,6 +3,7 @@ slug: "overconfidence-effect"
 title: "Overconfidence effect"
 originalName: "Overconfidence effect"
 family: "not-enough-meaning"
+number: 16
 tags: ["confidence", "judgment", "decision-making"]
 difficulty: "medium"
 sources:

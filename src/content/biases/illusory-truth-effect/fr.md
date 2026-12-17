@@ -3,6 +3,7 @@ slug: "effet-de-verite-illusoire"
 title: "Effet de vérité illusoire"
 originalName: "Illusory truth effect"
 family: "what-to-remember"
+number: 17
 tags: ["mémoire", "désinformation", "répétition"]
 difficulty: "medium"
 sources:

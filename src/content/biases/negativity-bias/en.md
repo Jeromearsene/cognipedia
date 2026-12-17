@@ -3,6 +3,7 @@ slug: "negativity-bias"
 title: "Negativity bias"
 originalName: "Negativity bias"
 family: "what-to-remember"
+number: 14
 tags: ["memory", "emotion", "perception"]
 difficulty: "easy"
 sources:

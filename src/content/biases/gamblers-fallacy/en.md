@@ -3,6 +3,7 @@ slug: "gamblers-fallacy"
 title: "Gambler's fallacy"
 originalName: "Gambler's fallacy"
 family: "not-enough-meaning"
+number: 18
 tags: ["probability", "chance", "decision"]
 difficulty: "medium"
 sources:

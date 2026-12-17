@@ -3,6 +3,7 @@ slug: "illusory-truth-effect"
 title: "Illusory truth effect"
 originalName: "Illusory truth effect"
 family: "what-to-remember"
+number: 17
 tags: ["memory", "misinformation", "repetition"]
 difficulty: "medium"
 sources:

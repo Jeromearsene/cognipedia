@@ -3,6 +3,7 @@ slug: "aversion-perte"
 title: "Aversion à la perte"
 originalName: "Loss aversion"
 family: "need-to-act-fast"
+number: 9
 tags: ["décision", "risque", "émotion"]
 difficulty: "medium"
 sources:

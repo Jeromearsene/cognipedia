@@ -3,6 +3,7 @@ slug: "cout-irrecuperable"
 title: "Biais des coûts irrécupérables"
 originalName: "Sunk cost fallacy"
 family: "need-to-act-fast"
+number: 11
 tags: ["décision", "investissement", "engagement"]
 difficulty: "medium"
 sources:
