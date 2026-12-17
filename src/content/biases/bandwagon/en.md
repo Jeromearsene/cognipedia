@@ -3,6 +3,7 @@ slug: "bandwagon"
 title: "Bandwagon effect"
 originalName: "Bandwagon effect"
 family: "not-enough-meaning"
+number: 5
 tags: ["conformity", "social", "opinion"]
 difficulty: "easy"
 sources:

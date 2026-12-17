@@ -10,6 +10,7 @@ const entry = (
 	body: "## Définition\n\nUne **définition** courte.\n\n## Mécanisme\n\nAutre chose.",
 	data: {
 		slug,
+		number: 1,
 		title: `Titre ${slug}`,
 		originalName: `Original ${slug}`,
 		family: "too-much-information",
@@ -24,6 +25,7 @@ describe("buildCollectionCards", () => {
 		entry("anchoring/en", "anchoring"),
 		entry("loss-aversion/fr", "aversion-perte", {
 			family: "need-to-act-fast",
+			number: 9,
 			difficulty: "medium",
 		}),
 	];
@@ -44,17 +46,17 @@ describe("buildCollectionCards", () => {
 		expect(fr.href).not.toBe(en.href);
 	});
 
-	it("groups cards by family, keeping the content order inside a family", () => {
+	it("groups cards by family, ordered by collector number inside a family", () => {
 		const entries = [
-			entry("a/fr", "a", { family: "need-to-act-fast" }),
-			entry("b/fr", "b", { family: "too-much-information" }),
-			entry("c/fr", "c", { family: "need-to-act-fast" }),
-			entry("d/fr", "d", { family: "too-much-information" }),
+			entry("a/fr", "a", { family: "need-to-act-fast", number: 9 }),
+			entry("b/fr", "b", { family: "too-much-information", number: 4 }),
+			entry("c/fr", "c", { family: "need-to-act-fast", number: 3 }),
+			entry("d/fr", "d", { family: "too-much-information", number: 2 }),
 		];
 
 		const ids = buildCollectionCards("fr", entries).map((card) => card.id);
 
-		expect(ids).toEqual(["b", "d", "a", "c"]);
+		expect(ids).toEqual(["d", "b", "c", "a"]);
 	});
 
 	it("localizes the bias page url", () => {
@@ -66,6 +68,7 @@ describe("buildCollectionCards", () => {
 		const [card] = buildCollectionCards("fr", [all[2]]);
 
 		expect(card).toMatchObject({
+			number: 9,
 			family: "need-to-act-fast",
 			difficulty: "medium",
 			title: "Titre aversion-perte",

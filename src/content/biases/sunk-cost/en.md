@@ -3,6 +3,7 @@ slug: "sunk-cost"
 title: "Sunk cost fallacy"
 originalName: "Sunk cost fallacy"
 family: "need-to-act-fast"
+number: 11
 tags: ["decision", "investment", "commitment"]
 difficulty: "medium"
 sources:

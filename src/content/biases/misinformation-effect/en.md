@@ -3,6 +3,7 @@ slug: "misinformation-effect"
 title: "Misinformation effect"
 originalName: "Misinformation effect"
 family: "what-to-remember"
+number: 13
 tags: ["memory", "testimony", "suggestion"]
 difficulty: "medium"
 sources:

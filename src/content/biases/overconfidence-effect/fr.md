@@ -3,6 +3,7 @@ slug: "exces-de-confiance"
 title: "Excès de confiance"
 originalName: "Overconfidence effect"
 family: "not-enough-meaning"
+number: 16
 tags: ["confiance", "jugement", "prise de décision"]
 difficulty: "medium"
 sources:

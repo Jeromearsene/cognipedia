@@ -158,5 +158,6 @@
 	"cards_state_owned": "Obtenue",
 	"cards_state_holo": "Holo",
 	"cards_locked_hint": "Terminez son quiz pour débloquer cette carte.",
-	"cards_empty": "Aucune carte dans ce filtre."
+	"cards_empty": "Aucune carte dans ce filtre.",
+	"cards_number": "N° {number}"
 }

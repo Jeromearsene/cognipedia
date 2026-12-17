@@ -11,12 +11,14 @@ import {
 import { type Difficulty, FAMILIES, type Family } from "@/lib/constants";
 import type { CardCollectionLabels } from "@/lib/labels";
 import type { ScoreEntry } from "@/lib/types";
-import { cards_holo_count, cards_summary } from "@/paraglide/messages";
+import { cards_holo_count, cards_number, cards_summary } from "@/paraglide/messages";
 
 /** Serializable data of one bias card, built server-side from the content collection. */
 export interface CollectionCard {
 	/** Language-independent bias id, to match scores whichever language the quiz was played in. */
 	id: string;
+	/** Collector number of the bias. */
+	number: number;
 	href: string;
 	family: Family;
 	difficulty: Difficulty;
@@ -60,6 +62,10 @@ const matches = (state: CardState, active: Filter): boolean => {
 const visible = $derived(entries.filter((entry) => matches(entry.state, filter)));
 
 const stateLabel = (state: CardState): string => labels.state[state];
+
+/** Collector number on two digits, e.g. "N° 07". */
+const numberLabel = (number: number): string =>
+	cards_number({ number: String(number).padStart(2, "0") }, { locale });
 </script>
 
 <section aria-labelledby="card-collection-title">
@@ -128,6 +134,7 @@ const stateLabel = (state: CardState): string => labels.state[state];
 							originalName={card.originalName}
 							blurb={card.blurb}
 							lockedHint={labels.lockedHint}
+							numberLabel={numberLabel(card.number)}
 						/>
 					</a>
 				</li>

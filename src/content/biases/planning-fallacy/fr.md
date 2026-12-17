@@ -3,6 +3,7 @@ slug: "erreur-de-planification"
 title: "Erreur de planification"
 originalName: "Planning fallacy"
 family: "need-to-act-fast"
+number: 10
 tags: ["planification", "temps", "optimisme"]
 difficulty: "easy"
 sources:

@@ -3,6 +3,7 @@ slug: "effet-de-cadrage"
 title: "Effet de cadrage"
 originalName: "Framing effect"
 family: "too-much-information"
+number: 3
 tags: ["décision", "communication", "perception"]
 difficulty: "easy"
 sources:

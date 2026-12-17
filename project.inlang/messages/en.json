@@ -158,5 +158,6 @@
 	"cards_state_owned": "Owned",
 	"cards_state_holo": "Holo",
 	"cards_locked_hint": "Complete its quiz to unlock this card.",
-	"cards_empty": "No cards match this filter."
+	"cards_empty": "No cards match this filter.",
+	"cards_number": "No. {number}"
 }

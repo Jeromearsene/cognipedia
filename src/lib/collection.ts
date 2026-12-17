@@ -11,20 +11,28 @@ export interface BiasEntry {
 	/** Entry id, e.g. "anchoring/fr". */
 	id: string;
 	body?: string;
-	data: Pick<BiasFrontmatter, "slug" | "title" | "originalName" | "family" | "difficulty">;
+	data: Pick<
+		BiasFrontmatter,
+		"slug" | "title" | "originalName" | "family" | "number" | "difficulty"
+	>;
 }
 
 /**
  * Builds the serializable card data of the collection for a locale.
  * Each card carries the language-independent bias id, so it matches the user's scores
  * whichever language the quiz was played in.
- * Cards are grouped by family, keeping the content order inside each family.
+ * Cards are grouped by family, then ordered by collector number inside each family.
  */
 export const buildCollectionCards = (locale: Locale, biases: BiasEntry[]): CollectionCard[] =>
 	[...biases]
-		.sort((a, b) => FAMILIES.indexOf(a.data.family) - FAMILIES.indexOf(b.data.family))
+		.sort(
+			(a, b) =>
+				FAMILIES.indexOf(a.data.family) - FAMILIES.indexOf(b.data.family) ||
+				a.data.number - b.data.number,
+		)
 		.map((entry) => ({
 			id: getBiasId(entry),
+			number: entry.data.number,
 			href: `/${locale}/${getSlug("bias", locale)}/${entry.data.slug}`,
 			family: entry.data.family,
 			difficulty: entry.data.difficulty,

@@ -3,6 +3,7 @@ slug: "framing-effect"
 title: "Framing effect"
 originalName: "Framing effect"
 family: "too-much-information"
+number: 3
 tags: ["decision", "communication", "perception"]
 difficulty: "easy"
 sources:

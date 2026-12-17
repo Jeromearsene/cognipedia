@@ -3,6 +3,7 @@ slug: "effet-groupe"
 title: "Effet de groupe"
 originalName: "Bandwagon effect"
 family: "not-enough-meaning"
+number: 5
 tags: ["conformisme", "social", "opinion"]
 difficulty: "easy"
 sources:

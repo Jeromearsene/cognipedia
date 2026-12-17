@@ -65,6 +65,11 @@ export const biasSchema = z.object({
 	title: z.string().min(1),
 	originalName: z.string().min(1),
 	family: z.enum(FAMILIES),
+	/**
+	 * Collector number of the bias, shown on its card. Unique across biases and identical in
+	 * every language. It is never reused or renumbered, so new biases take the next free number.
+	 */
+	number: z.number().int().positive(),
 	tags: z.array(z.string().min(1)).min(1),
 	difficulty: z.enum(DIFFICULTIES),
 	sources: sourcesSchema,

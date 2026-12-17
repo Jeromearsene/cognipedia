@@ -3,6 +3,7 @@ slug: "halo-effect"
 title: "Halo effect"
 originalName: "Halo effect"
 family: "not-enough-meaning"
+number: 8
 tags: ["perception", "judgment", "appearance"]
 difficulty: "easy"
 sources:

@@ -3,6 +3,7 @@ slug: "disponibilite"
 title: "Biais de disponibilité"
 originalName: "Availability bias"
 family: "too-much-information"
+number: 2
 tags: ["mémoire", "probabilité", "médias"]
 difficulty: "medium"
 sources:

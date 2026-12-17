@@ -3,6 +3,7 @@ slug: "effet-barnum"
 title: "Effet Barnum"
 originalName: "Barnum effect"
 family: "not-enough-meaning"
+number: 15
 tags: ["personnalité", "croyance", "perception"]
 difficulty: "easy"
 sources:
