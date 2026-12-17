@@ -115,7 +115,7 @@ const stateLabel = (state: CardState): string => labels.state[state];
 				<li>
 					<a
 						href={card.href}
-						class="hoverlift block rounded-2xl no-underline hover:no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+						class="block rounded-2xl no-underline hover:no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
 					>
 						<TradingCard
 							family={card.family}
