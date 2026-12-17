@@ -28,6 +28,22 @@
 	--difficulty-hard-dot: #dc2626;
 }
 
+/*
+ * Collectible card colors: a card is a physical object with its own paper, so these
+ * stay the same in light and dark mode (they are not redefined under `.dark`).
+ * `-deep` is the darker shade used for the card gradients and titles.
+ */
+:root {
+	--card-too-much-information: #3346d1;
+	--card-too-much-information-deep: #1f2a8a;
+	--card-not-enough-meaning: #9333ea;
+	--card-not-enough-meaning-deep: #581c87;
+	--card-need-to-act-fast: #be185d;
+	--card-need-to-act-fast-deep: #831843;
+	--card-what-to-remember: #0e7490;
+	--card-what-to-remember-deep: #164e63;
+}
+
 .dark {
 	--family-too-much-information-1: #93a5f8;
 	--family-too-much-information-2: #6477f2;
